@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PALbot+ — 웰컴 페이지</title>
+  <meta name="description" content="PALbot+는 정기적인 안부 확인과 공감형 응답을 제공하는 AI 기반 대화 시스템입니다." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2300aaff'/><text x='50' y='60' text-anchor='middle' font-size='48' fill='white' font-family='Arial, sans-serif'>P</text></svg>">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-soft: #0f1630;
+      --card: #131a36;
+      --text: #e8ecff;
+      --muted: #b8c0ff;
+      --accent: #6ea8fe;
+      --accent-2: #7ef0d6;
+      --ring: rgba(126, 240, 214, .45);
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f7f8ff;
+        --bg-soft: #f2f5ff;
+        --card: #ffffff;
+        --text: #101426;
+        --muted: #4a5678;
+        --accent: #2154ff;
+        --accent-2: #0aa38f;
+        --ring: rgba(33, 84, 255, .2);
+        --shadow: 0 12px 28px rgba(16,20,38,.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans", sans-serif;
+      color: var(--text); background: radial-gradient(1200px 600px at 15% 10%, rgba(110,168,254,.18), transparent 60%),
+                                radial-gradient(900px 500px at 90% 10%, rgba(126,240,214,.16), transparent 60%),
+                                linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+
+    .container{ max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
+
+    header{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+    .logo{ width:40px; height:40px; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+           display:grid; place-items:center; box-shadow: var(--shadow); }
+    .logo span{ font-weight: 800; }
+    .brand-name{ font-weight: 800; letter-spacing:.2px; font-size: 1.05rem; }
+
+    .chip{ padding:6px 10px; border:1px solid rgba(255,255,255,.12); color: var(--muted); border-radius:999px; font-size:.85rem; }
+
+    .hero{ display:grid; grid-template-columns: 1.1fr .9fr; gap:36px; align-items:center; margin-top: 36px; }
+    .hero-card{ background: color-mix(in oklab, var(--card) 92%, transparent); border:1px solid rgba(255,255,255,.08);
+                border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); position:relative; overflow:hidden; }
+    .hero h1{ font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); line-height:1.2; margin:0 0 12px; }
+    .hero p{ margin: 0; font-size: 1rem; color: var(--muted); }
+
+    .highlight{ background: linear-gradient(90deg, var(--accent), var(--accent-2));
+                -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:22px; }
+    .stat{ background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px; }
+    .stat h3{ margin:0; font-size:1.1rem; }
+    .stat p{ margin:6px 0 0; font-size:.9rem; color:var(--muted); }
+
+    .cta{ margin-top: 24px; display:flex; gap:12px; align-items:center; flex-wrap: wrap; }
+
+    .btn{ --btn-bg: linear-gradient(135deg, var(--accent), var(--accent-2));
+          appearance:none; border:none; border-radius: 14px; padding: 14px 18px; font-size:1rem; font-weight:700;
+          color:#0b1020; background: var(--btn-bg); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+          box-shadow: 0 10px 20px var(--ring); transition: transform .15s ease, box-shadow .15s ease; }
+    .btn:focus-visible{ outline: 3px solid var(--ring); outline-offset: 2px; }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 26px var(--ring); }
+
+    .illust{ position: relative; }
+    .bubble{
+      position:absolute; inset:auto auto 12% 8%; width:78%; background: rgba(255,255,255,.06);
+      backdrop-filter: blur(8px); border:1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 12px 14px; font-size:.92rem;
+      box-shadow: var(--shadow);
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .oob-badge{ display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; font-size:.85rem;
+                 background: rgba(126,240,214,.12); border: 1px solid rgba(126,240,214,.35); color: var(--text); }
+    .oob-dot{ width:8px; height:8px; border-radius:50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(126,240,214,.15); }
+
+    .footer-note{ margin-top: 18px; font-size: .88rem; color: var(--muted); }
+
+    .meta-info{ margin-top:8px; font-size:.85rem; color: var(--muted); line-height:1.5; }
+    .meta-info strong{ color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .illust{ order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header aria-label="사이트 헤더">
+      <a class="brand" href="#" aria-label="PALbot+ 홈">
+        <div class="logo" aria-hidden="true"><span>Ｐ</span></div>
+        <span class="brand-name">PALbot+</span>
+      </a>
+      <span class="chip" aria-hidden="true">정서적 동반자 · 안전한 대화</span>
+    </header>
+
+    <main class="hero" aria-labelledby="hero-title">
+      <section class="hero-card" role="region" aria-label="소개">
+        <h1 id="hero-title"><span class="highlight">PALbot+</span></h1>
+        <p>PALbot+는 정기적인 안부 확인과 공감형 응답을 제공하는 AI 기반 대화 시스템입니다. 본 시스템은 우울증, 치매, 사회적 고립 비율이 높은 한국의 노인층과 1인 가구를 위한 접근성 있는 정신 건강 지원의 긴급한 필요성을 해결하고자 합니다. 2020년 기준, 대한민국의 노년 인구 비율은 15.7%로 이는 세계 평균인 9.3%를 훨씬 웃도는 수치입니다. 또한 1인 노인 가구는 전체 가구의 31.7%를 차지했으며, 그 중 18.2%가 빈곤선 이하에서 생활하고 있습니다. PALbot+는 이들을 위한 확장 가능하며 비판적이지 않은 동반자 역할을 제공하며, 범위를 벗어난 발화를 탐지하는 분류기를 통해 안전성을 보장합니다.</p>
+
+        <div class="stats" aria-label="핵심 지표">
+          <div class="stat" aria-label="노년 인구 비율">
+            <h3>노년 인구 비율 <strong>15.7%</strong></h3>
+            <p>세계 평균 9.3% 대비 높은 수준</p>
+          </div>
+          <div class="stat" aria-label="1인 가구 비중">
+            <h3>1인 가구 <strong>31.7%</strong></h3>
+            <p>인구 구조 변화의 핵심 지표</p>
+          </div>
+          <div class="stat" aria-label="빈곤선 이하 비율">
+            <h3>빈곤선 이하 <strong>18.2%</strong></h3>
+            <p>지원의 사각지대 최소화 목표</p>
+          </div>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="http://34.64.167.122:8080/" aria-label="챗봇 데모로 이동">챗봇 데모 시작하기 →</a>
+          <span class="oob-badge" title="Out-of-Bound 분류기로 안전성 보장">
+            <span class="oob-dot" aria-hidden="true"></span> OOB 안전 분류 활성화
+          </span>
+        </div>
+        <p class="footer-note" id="learn">PALbot+는 정서적 안정을 돕는 <em>비의료적</em> 동반자이며, 위기 상황에서는 지역 사회의 전문 기관 및 보호망과 연계될 수 있도록 설계되었습니다.</p>
+      </section>
+
+      <section class="illust" aria-label="데모 일러스트">
+        <svg viewBox="0 0 560 460" width="100%" height="auto" role="img" aria-label="대화하는 사람과 말풍선">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--accent)"/>
+              <stop offset="100%" stop-color="var(--accent-2)"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="560" height="460" rx="24" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+          <g transform="translate(60,80)">
+            <circle cx="70" cy="70" r="46" fill="url(#g1)"/>
+            <rect x="130" y="34" rx="12" ry="12" width="280" height="72" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
+            <rect x="130" y="120" rx="12" ry="12" width="220" height="56" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+            <rect x="40" y="190" rx="12" ry="12" width="260" height="54" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+            <rect x="320" y="190" rx="12" ry="12" width="120" height="54" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+          </g>
+        </svg>
+        <div class="bubble" aria-live="polite">안녕하세요! 오늘도 잘 지내고 계신가요? 필요한 게 있으면 언제든 말씀해 주세요. 😊</div>
+      </section>
+    </main>
+
+    <footer style="margin-top:40px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; color:var(--muted);">
+      <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+        <small>© <span id="year"></span> SNU BDAI NRF LLM팀</small>
+        <a href="#" class="chip">개인정보 · 이용 안내</a>
+      </div>
+      <div class="meta-info">
+        <p><strong>PALbot v2.0</strong></p>
+        <p>Last updated: 2025-04<br/>
+           backbone model: LlaMA-3-ko<br/>
+           underlying data: OSED-Ko v1.0<br/>
+           contact: <a href="mailto:zoon@snu.ac.kr">zoon@snu.ac.kr</a>, <a href="mailto:hyejinlee@bdai.snu.ac.kr">hyejinlee@bdai.snu.ac.kr</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
