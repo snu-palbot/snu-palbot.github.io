@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PALbot+ — 웰컴 페이지</title>
   <meta name="description" content="PALbot+는 정기적인 안부 확인과 공감형 응답을 제공하는 AI 기반 대화 시스템입니다." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2300aaff'/><text x='50' y='60' text-anchor='middle' font-size='48' fill='white' font-family='Arial, sans-serif'>P</text></svg>">
+  <link rel="icon" href="favicon.jpg">
   <style>
     :root{
       --bg: #0b1020;
@@ -49,8 +49,8 @@
     header{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
     .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
     .logo{ width:40px; height:40px; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-           display:grid; place-items:center; box-shadow: var(--shadow); }
-    .logo span{ font-weight: 800; }
+           display:grid; place-items:center; box-shadow: var(--shadow); overflow:hidden; }
+    .logo img{ width:100%; height:100%; object-fit:cover; border-radius:12px; }
     .brand-name{ font-weight: 800; letter-spacing:.2px; font-size: 1.05rem; }
 
     .chip{ padding:6px 10px; border:1px solid rgba(255,255,255,.12); color: var(--muted); border-radius:999px; font-size:.85rem; }
@@ -110,7 +110,7 @@
   <div class="container">
     <header aria-label="사이트 헤더">
       <a class="brand" href="#" aria-label="PALbot+ 홈">
-        <div class="logo" aria-hidden="true"><span>Ｐ</span></div>
+        <div class="logo" aria-hidden="true"><img src="favicon.jpeg" alt="PALbot 로고"></div>
         <span class="brand-name">PALbot+</span>
       </a>
       <span class="chip" aria-hidden="true">정서적 동반자 · 안전한 대화</span>
@@ -119,7 +119,7 @@
     <main class="hero" aria-labelledby="hero-title">
       <section class="hero-card" role="region" aria-label="소개">
         <h1 id="hero-title"><span class="highlight">PALbot+</span></h1>
-        <p>PALbot+는 정기적인 안부 확인과 공감형 응답을 제공하는 AI 기반 대화 시스템입니다. 본 시스템은 우울증, 치매, 사회적 고립 비율이 높은 한국의 노인층과 1인 가구를 위한 접근성 있는 정신 건강 지원의 긴급한 필요성을 해결하고자 합니다. 2020년 기준, 대한민국의 노년 인구 비율은 15.7%로 이는 세계 평균인 9.3%를 훨씬 웃도는 수치입니다. 또한 1인 노인 가구는 전체 가구의 31.7%를 차지했으며, 그 중 18.2%가 빈곤선 이하에서 생활하고 있습니다. PALbot+는 이들을 위한 확장 가능하며 비판적이지 않은 동반자 역할을 제공하며, 범위를 벗어난 발화를 탐지하는 분류기를 통해 안전성을 보장합니다.</p>
+        <p>PALbot+는 정기적인 안부 확인과 공감형 응답을 제공하는 AI 기반 대화 시스템입니다. 본 시스템은 우울증, 치매, 사회적 고립 비율이 높은 한국의 노인층과 1인 가구를 위한 접근성 있는 정신 건강 지원의 긴급한 필요성을 해결하고자 합니다. 2020년 기준, 대한민국의 노년 인구 비율은 15.7%로 이는 세계 평균인 9.3%를 훨씬 웃도는 수치입니다. PALbot+는 이들을 위한 확장 가능하며 비판적이지 않은 동반자 역할을 제공하며, 범위를 벗어난 발화를 탐지하는 분류기를 통해 안전성을 보장합니다.</p>
 
         <div class="stats" aria-label="핵심 지표">
           <div class="stat" aria-label="노년 인구 비율">
@@ -155,7 +155,7 @@
           </defs>
           <rect x="0" y="0" width="560" height="460" rx="24" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
           <g transform="translate(60,80)">
-            <circle cx="70" cy="70" r="46" fill="url(#g1)"/>
+            <image href="favicon.jpeg" x="24" y="24" height="92" width="92" clip-path="circle(46px at 70px 70px)"/>
             <rect x="130" y="34" rx="12" ry="12" width="280" height="72" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.14)"/>
             <rect x="130" y="120" rx="12" ry="12" width="220" height="56" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
             <rect x="40" y="190" rx="12" ry="12" width="260" height="54" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
